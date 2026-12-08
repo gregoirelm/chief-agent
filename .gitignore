@@ -1,0 +1,36 @@
+# Personal and sensitive notes: never committed (the README in that folder is the only exception)
+private/*
+!private/README.md
+
+# Per-computer settings written by make_ic.py (they contain local folder paths)
+.claude/settings.local.json
+**/.claude/settings.local.json
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+secrets/
+credentials*.json
+token*.json
+
+# Operating system and editor files
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python
+__pycache__/
+*.pyc
+
+# Optional: keep cos's working notes out of git entirely. Not needed for a private repository;
+# uncomment these lines if you ever share your copy or make it public.
+# cos/now.md
+# cos/threads.md

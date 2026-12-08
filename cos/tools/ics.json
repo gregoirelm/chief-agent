@@ -1,0 +1,53 @@
+{
+  "_readme": [
+    "Your team of ICs (specialist agents). After any change here, run: python3 cos/tools/make_ic.py --all",
+    "Top level: shared_read_only = folders every IC may read but not change; private = folders no IC may read;",
+    "deny_tools_all = tools no IC may use, e.g. any send, post or schedule action, any delete action, browser-control actions.",
+    "Per IC: summary (what it does, one line) and use_when (when cos should route to it) are required.",
+    "model: opus | sonnet | haiku | inherit (same as cos). effort (optional): low | medium | high | xhigh | max.",
+    "model_note (optional): when to escalate, e.g. 'routine work on a mid-size model; anything that writes code goes to a worker on the strongest model'.",
+    "owns: shared paths it may write besides its own folder, e.g. knowledge/research/.",
+    "never: one line of hard limits added to its rules. never_run: shell commands it may not run (matched at the start of a command).",
+    "deny_tools: more tools this IC can't use. allow_tools: tools it may use without asking in its own session (default: WebSearch, WebFetch).",
+    "skills: skills from .claude/skills/ it may use. extra_hooks: extra checks, e.g. {\"script\": \"my_check.py\", \"matcher\": \"Bash\"} for a script in .claude/hooks/.",
+    "extra_dirs: folders outside this repo it may read (e.g. a code repository). write_outside: folders outside this repo it may write (rare).",
+    "Values that still contain {{...}} are skipped until you fill them in."
+  ],
+  "shared_read_only": ["company/", "knowledge/", "README.md"],
+  "private": ["cos/", "private/"],
+  "deny_tools_all": [],
+  "ics": {
+    "researcher": {
+      "summary": "Finds, checks and compares information, and answers with sources and a confidence level.",
+      "use_when": "research questions, fact checks, comparing options, tools or vendors, and background before a decision",
+      "model": "opus",
+      "effort": "high",
+      "owns": ["knowledge/research/"],
+      "never": "Never contact anyone, sign up for trials or pay for data or reports, and never present a guess as a fact.",
+      "never_run": [],
+      "deny_tools": [],
+      "extra_dirs": []
+    },
+    "writer": {
+      "summary": "Drafts messages, posts, announcements and short documents in the user's voice. Drafts only; the user sends.",
+      "use_when": "writing or editing anything another person will read: emails, chat messages, posts, announcements, short docs",
+      "model": "inherit",
+      "owns": [],
+      "never": "Never invent quotes, numbers, names or commitments; mark anything unverified with [check].",
+      "never_run": [],
+      "deny_tools": [],
+      "extra_dirs": []
+    },
+    "code-reader": {
+      "summary": "Reads a code repository and explains in plain language what's built, what's in progress and what's stuck. Read-only.",
+      "use_when": "questions about what the software can do today, progress reports, and explaining a code change in plain words",
+      "model": "sonnet",
+      "model_note": "Routine reading on a mid-size model; for a large codebase or a tricky question, cos runs it on the strongest model.",
+      "owns": [],
+      "never": "Never change the code repository: no edits, commits, pushes, merges or comments, and no install, build or deploy commands unless cos's brief says the user asked for them.",
+      "never_run": ["git push", "git commit", "git merge", "git rebase", "git reset", "git checkout", "git switch", "git pull", "git stash", "git clean", "git cherry-pick", "git revert"],
+      "deny_tools": [],
+      "extra_dirs": ["{{CODE_REPO_PATH}}"]
+    }
+  }
+}
